@@ -1,0 +1,317 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #7b61ff,
+            #251c48 45%,
+            #080810
+        );
+
+    color: white;
+}
+
+
+/* PLAYER */
+
+.player {
+    width: 360px;
+    max-width: 90%;
+
+    padding: 30px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.5);
+}
+
+
+/* ALBUM */
+
+.album {
+    width: 220px;
+    height: 220px;
+
+    margin: auto;
+    margin-bottom: 25px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9a00,
+            #ff3d81,
+            #714cff
+        );
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.4);
+}
+
+
+/* VINYL */
+
+.vinyl {
+    width: 185px;
+    height: 185px;
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #111 0px,
+            #111 3px,
+            #222 4px,
+            #111 7px
+        );
+
+    position: relative;
+}
+
+
+/* CENTER */
+
+.vinyl-hole {
+    width: 45px;
+    height: 45px;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9a00,
+            #ff3d81
+        );
+
+    border: 5px solid #111;
+}
+
+
+/* ROTATION */
+
+.playing .vinyl {
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* SONG */
+
+.song-info h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.song-info p {
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 25px;
+}
+
+
+/* PROGRESS */
+
+.progress-container {
+    width: 100%;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.2);
+
+    cursor: pointer;
+
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+
+    background: white;
+
+    border-radius: 10px;
+}
+
+
+.time {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 8px;
+
+    font-size: 12px;
+
+    color: rgba(255,255,255,0.6);
+}
+
+
+/* CONTROLS */
+
+.controls {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+
+    margin: 25px 0;
+}
+
+.controls button {
+    width: 45px;
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    color: white;
+
+    background: transparent;
+
+    font-size: 20px;
+
+    transition: 0.2s;
+}
+
+.controls button:hover {
+    background: rgba(255,255,255,0.15);
+
+    transform: scale(1.1);
+}
+
+
+/* PLAY BUTTON */
+
+.controls .play {
+    width: 65px;
+    height: 65px;
+
+    background: white;
+
+    color: #241b46;
+
+    font-size: 25px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.4);
+}
+
+.controls .play:hover {
+    transform: scale(1.08);
+}
+
+
+/* VOLUME */
+
+.volume {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.volume input {
+    width: 100%;
+}
+
+
+/* STATUS */
+
+.status {
+    margin-top: 18px;
+
+    font-size: 13px;
+
+    color: rgba(255,255,255,0.6);
+}
+
+
+/* YOUTUBE PLAYER */
+
+#youtube-player {
+    position: fixed;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* MOBILE */
+
+@media(max-width:450px) {
+
+    .player {
+        padding: 25px 20px;
+    }
+
+    .album {
+        width: 190px;
+        height: 190px;
+    }
+
+    .vinyl {
+        width: 160px;
+        height: 160px;
+    }
+
+}

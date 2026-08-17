@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rema - Calm Down Player</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="player">
+
+        <div class="album">
+            <div class="vinyl">
+                <div class="vinyl-hole"></div>
+            </div>
+        </div>
+
+        <div class="song-info">
+            <h1>Calm Down</h1>
+            <p>Rema</p>
+        </div>
+
+        <div class="progress-container">
+
+            <div class="progress-bar" id="progressBar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <div class="time">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+
+        </div>
+
+        <div class="controls">
+
+            <button id="backward">
+                ⏮
+            </button>
+
+            <button id="play" class="play">
+                ▶
+            </button>
+
+            <button id="forward">
+                ⏭
+            </button>
+
+        </div>
+
+        <div class="volume">
+
+            <span>🔊</span>
+
+            <input
+                type="range"
+                id="volume"
+                min="0"
+                max="100"
+                value="80"
+            >
+
+        </div>
+
+        <div class="status" id="status">
+            Ready
+        </div>
+
+    </div>
+
+
+    <!-- YouTube player -->
+    <div id="youtube-player"></div>
+
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
